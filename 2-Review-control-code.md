@@ -34,11 +34,32 @@ w_day - it is day
 
 w_night - it is night
 
-e = control error
+e - control error
 
 temp_S - output of property value
 
 time_down - 
 
 time_up - 
+
+
+***
+# Humidity
+Humidity control file consists of an external function that provides the mean value of the humidity 'hum_val' and the control output of the humidity controller (pump) 'pump_act' as output parameters. It requires a series of input parameters that are used to perform a control output (settings) of the humidity of the greenhouse interior. The system control is two-position (on/off).
+
+### Constants of "humidM.m" script
+
+HUM_bme - 
+
+HUM_dht - 
+
+h_max - maximum rpm
+
+h_min - ninimum rpm
+
+hum_on - fan on
+
+hum_off - fan off
+
+hum_S - output of property value
 
