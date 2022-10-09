@@ -2,7 +2,7 @@ All MATLAB scripts are revived to be transparent and more efficient. Controllers
 
 ***
 
-### Fan
+# Fan
 The cooling and ventilation control file can be found in script named fanM.m. In M-file is an external function. It provides the value of the control output of the controller “fan act” and the current value of the sampling period “countN” as output parameters. It requires a series of input parameters that are used to perform a control output (setting) of temperature reduction and ventilation. The system control is two-position (on/off).
 
 ### Constants of "fanM.m" script
@@ -11,7 +11,18 @@ T_avg - average temperature of the greenhouse
 t_max - maximal temperature 
 
 fan_on - fan is on
- 
+
 fan_off - fan is off
 
 fanS - output of property value
+
+***
+# Temperature
+Vesna greenhouse temperature control file. M-file consists of an external
+% function that provides the value of the control output of the controller
+% 't_act' and the mean value of the temperature 't_val' as output
+% parameters. It requires a series of input parameters that are used to
+% perform an control output (setting) of temperature regulation. System
+% uses the PID type of control, and therefore it is important to correctly
+% set the discrete values of the previous control errors 'e_p' and
+% the control outputs 'u_p'.
