@@ -5,7 +5,7 @@ All MATLAB scripts are revived to be transparent and more efficient. Controllers
 ### Fan
 The cooling and ventilation control file can be found in script named fanM.m. In M-file is an external function. It provides the value of the control output of the controller “fan act” and the current value of the sampling period “countN” as output parameters. It requires a series of input parameters that are used to perform a control output (setting) of temperature reduction and ventilation. The system control is two-position (on/off).
 
-### Constants of fan script
+### Constants of "fanM.m" script
 T_avg - average temperature of the greenhouse 
 
 t_max - maximal temperature 
