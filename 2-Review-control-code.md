@@ -81,9 +81,9 @@ perform a control output (settings) of the lighting of the greenhouse interior. 
 
 light_val - light intensity
 
-time_up - 
+time_up - Day end
 
-time_down - 
+time_down - Day start
 
 light_int - Minimum light intensity
 
@@ -91,6 +91,6 @@ light_on - light is on
 
 light_off - light is off
 
-t_h - 
+t_h - Current time
 
 light_S - output of property value
