@@ -18,11 +18,27 @@ fanS - output of property value
 
 ***
 # Temperature
-Vesna greenhouse temperature control file. M-file consists of an external
-% function that provides the value of the control output of the controller
-% 't_act' and the mean value of the temperature 't_val' as output
-% parameters. It requires a series of input parameters that are used to
-% perform an control output (setting) of temperature regulation. System
-% uses the PID type of control, and therefore it is important to correctly
-% set the discrete values of the previous control errors 'e_p' and
-% the control outputs 'u_p'.
+Vesna greenhouse temperature control file. M-file consists of an external function that provides the value of the control output of the controller 't_act' and the mean value of the temperature 't_val' as output parameters. It requires a series of input parameters that are used to perform a control output (setting) of temperature regulation. The system uses the PID controller and therefore it is important to correctly set the discrete values of the previous control errors 'e_p' and the control outputs 'u_p'.
+
+### Constants of "heatM.m" script
+
+T_top - temperature at the end
+
+T_bot - temperature in origin
+
+t_h - set-point
+
+t_val - average temperature
+
+w_day - it is day
+
+w_night - it is night
+
+e = control error
+
+temp_S - output of property value
+
+time_down - 
+
+time_up - 
+
