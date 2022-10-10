@@ -57,9 +57,9 @@ Humidity control file consists of an external function that provides the mean va
 
 ### Constants of "humidM.m" script
 
-HUM_bme - 
+HUM_bme - sensor 1
 
-HUM_dht - 
+HUM_dht - sensor 2
 
 h_max - maximum humidity
 
