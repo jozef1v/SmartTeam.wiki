@@ -1,5 +1,6 @@
 * [Smart Team Winter 2022](https://github.com/jozef1v/SmartTeam/wiki/Smart-Team---Winter-2022)
 * [1 On/off control](https://github.com/jozef1v/SmartTeam/wiki/1-On-off-control)
 * [2 Review control code](https://github.com/jozef1v/SmartTeam/wiki/2-Review-control-code)
+* [2.1 Data scripts](https://github.com/jozef1v/SmartTeam/wiki/2.1-Data-files)
 * [3 SmartSensor based on the neural network](https://github.com/jozef1v/SmartTeam/wiki/3-SmartSensor-based-on-the-neural-network)
 * [4 Documentation](https://github.com/jozef1v/SmartTeam/wiki/4-Documentation)
