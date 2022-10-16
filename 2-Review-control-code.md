@@ -61,9 +61,9 @@ HUM_bme - sensor 1
 
 HUM_dht - sensor 2
 
-h_max - maximum humidity
+h_max - maximum permitted humidity in the greenhouse (regulated by humidifier).
 
-h_min - ninimum humidity
+h_min - minimum permitted humidity in the greenhouse (regulated by humidifier).
 
 hum_on - pump is on
 
@@ -94,3 +94,88 @@ light_off - light is off
 t_h - Current time
 
 light_S - output of property value
+
+***
+# Anomalies
+file detects the anomalies that have arisen. M-file consists of a function that does not provide any output parameter. It requires a series of input parameters that are used to detect unexpected errors (anomalies) associated with Vesna control.
+### List of used functions
+   anomaly_d     - send notification e-mail. It requires specific error
+                   identificator
+
+other variables are described in previous scripts 
+
+***
+# Anomaly_d
+File for sending notification e-mails when data faults (anomalies) are detected. M-file consists of a function that does not provide any output parameter. It requires an 'id' input parameter that is used to detect unexpected faults (anomalies) associated with Vesna control.
+
+### List of used functions
+
+   email2        - send notification e-mail about detected control
+                   anomaly. It requires email 'id' parameter.
+
+### List of input variables
+
+   id            - identifier of the emerged fault (anomaly). Specifies
+                  the type of e-mail to send about the corresponding
+                   anomaly.
+
+***
+#Email
+
+File for sending error e-mail messages. M-file consists of a function that does not provide an output parameter. It requires an 'id' input parameter that is used to detect errors associated with Vesna control.
+
+### List of used functions
+  errors        - check the type of error that occurred. If an error
+                   occurs, it tries to resolve it and informs the user. It
+                   requires error 'id' and 'spec' parameters.
+
+   sendolmail    - specifies the structure of sending an e-mail. It
+                   requires parameters 'to' (recipient's e-mail address),
+                   'subject' (e-mail subject), 'body' (e-mail message).
+
+### List of input variables
+   id            - identifier of the emerged error. Specifies the type of
+                   e-mail to send about the corresponding error.
+
+### List of local variables
+   subj          - type of the detected error (e-mail subject).
+
+   msg           - description of the detected error (e-mail message).
+
+   source        - sender's e-mail address.
+
+   destination   - recipient's e-mail address.
+
+   password      - sender's password.
+
+   setpref       - set preference of Outlook SMTP.
+
+   props         - set Outlook server properties.
+
+***
+#EMAIL2
+
+File for sending anomaly e-mail messages. M-file consists of a function that does not provide an output parameter. It requires an 'id' input parameter that is used to detect unexpected faults (anomalies) associated with Vesna control.
+
+### List of used functions
+   errors        - check the type of error that occurred. If an error
+                   occurs, it tries to resolve it and informs the user. It
+                   requires error 'id' and 'spec' parameters.
+
+   sendolmail    - specifies the structure of sending an e-mail. It
+                   requires parameters 'to' (recipient's e-mail address),
+                   'subject' (e-mail subject), 'body' (e-mail message).
+
+### List of input variables
+   id            - identifier of the emerged fault (anomaly). Specifies
+                   the type of e-mail to send about the corresponding
+                   anomaly.
+
+### List of local variables
+%   subj          - type of the detected anomaly (e-mail subject).
+%   msg           - description of the detected anomaly (e-mail message).
+%   source        - sender's e-mail address.
+%   destination   - recipient's e-mail address.
+%   password      - sender's password.
+%   setpref       - set preference of Outlook SMTP.
+%   props         - set Outlook server properties.
