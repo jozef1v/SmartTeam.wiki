@@ -120,7 +120,7 @@ File for sending notification e-mails when data faults (anomalies) are detected.
                    anomaly.
 
 ***
-#Email
+# Email
 
 File for sending error e-mail messages. M-file consists of a function that does not provide an output parameter. It requires an 'id' input parameter that is used to detect errors associated with Vesna control.
 
@@ -153,7 +153,7 @@ File for sending error e-mail messages. M-file consists of a function that does 
    props         - set Outlook server properties.
 
 ***
-#EMAIL2
+# Email2
 
 File for sending anomaly e-mail messages. M-file consists of a function that does not provide an output parameter. It requires an 'id' input parameter that is used to detect unexpected faults (anomalies) associated with Vesna control.
 
