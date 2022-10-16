@@ -1,2 +1,2 @@
 Core Team implemented an irrigation system in a greenhouse using embedded hardware (microcontroller, sensors, actuators) and cloud service (via WiFi). Smart Team designed
-on/off controllers for fan, temperature, humidity and light intensity. All the functionality of scripts are described in the next section **2 Review control code.**
+on/off controllers for fan, temperature, humidity and light intensity. All the functionality of scripts are described in the next section named **2 Review control code.**
