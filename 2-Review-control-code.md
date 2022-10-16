@@ -172,10 +172,16 @@ File for sending anomaly e-mail messages. M-file consists of a function that doe
                    anomaly.
 
 ### List of local variables
-%   subj          - type of the detected anomaly (e-mail subject).
-%   msg           - description of the detected anomaly (e-mail message).
-%   source        - sender's e-mail address.
-%   destination   - recipient's e-mail address.
-%   password      - sender's password.
-%   setpref       - set preference of Outlook SMTP.
-%   props         - set Outlook server properties.
+   subj          - type of the detected anomaly (e-mail subject).
+
+   msg           - description of the detected anomaly (e-mail message).
+
+   source        - sender's e-mail address.
+
+   destination   - recipient's e-mail address.
+
+   password      - sender's password.
+
+   setpref       - set preference of Outlook SMTP.
+
+   props         - set Outlook server properties.
