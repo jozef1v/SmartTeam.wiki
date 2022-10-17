@@ -67,4 +67,12 @@ M-file consists of [variables](https://github.com/jozef1v/SmartTeam/wiki/List-of
 # Light
 M-file consists of [variables](https://github.com/jozef1v/SmartTeam/wiki/List-of-variables#light) and a function that provides the control input 'light_S' as output parameter. It requires a series of input parameters that are used to perform a control input of the lighting control. The system controller is two-position (on/off), based on the external light intensity as well as daytime/nighttime lighting mode.
 
- 
+***
+# Terminator
+File for turning off control of Vesna. M-file does not require any input or output parameters. It terminates the control cycle and turns off all actuators in the greenhouse. This MUST be called after inturrapting 'vesna_control' to prevent the undesirable behaviour and damage of the system device.
+
+###  List of used functions
+*   reconnect     - connection to the Arduino API Cloud which ensures data
+                   transfer between the server and the control script.
+*   write_data    - write data to the Arduino API Cloud. All values are set
+                   to zero. 
