@@ -1,66 +1,31 @@
-All MATLAB scripts are revived to be transparent and more efficient. Controllers and actuators are made as external functions in separate files.
+All MATLAB scripts are revived to be transparent and more efficient. Controllers and actuators are made as external functions in separate files. Variables used in the M-files are in a separate section named [List of variables](https://github.com/jozef1v/SmartTeam/wiki/List-of-variables). 
 
 ***
 # Door
 
-Vesna greenhouse door position detection file. doorM file consists of a function that provides the command 'skip' to turn off the control in the greenhouse as an output parameter. It requires an input parameter 'door_val' which numerically indicates the position of the door. If the door is ajar, in such case the control is switched to stand-by mode - temperature, humidity and ventilation control are switched off, light stays on.
+Vesna greenhouse door position detection file includes [variables](https://github.com/jozef1v/SmartTeam/wiki/List-of-variables#door). DoorM file consists of a function that provides the command 'skip' to turn off the control in the greenhouse as an output parameter. It requires an input parameter 'door_val' which numerically indicates the position of the door. If the door is ajar, in such case the control is switched to stand-by mode - temperature, humidity and ventilation control are switched off, light stays on.
 
 ### List of used functions
-   send_data     - send data to Arduino API Cloud - control inputs, door
+*    send_data     - send data to Arduino API Cloud - control inputs, door
                    position.
 
-   email2        - send notification e-mail about detected opened door. It
+*    email2        - send notification e-mail about detected opened door. It
                    requires email 'door' id parameter.
-
-### List of input variables
-   door_val      - door opening position.
-
-### List of output variables
-   skip          - command to turn off the Vesna regulation (activated by
-                   the presence of an open door).
 
 
 ***
 
 # Fan
-The cooling and ventilation control file can be found in script named fanM.m. In M-file is an external function. It provides the value of the control output of the controller “fan act” and the current value of the sampling period “countN” as output parameters. It requires a series of input parameters that are used to perform a control output (setting) of temperature reduction and ventilation. The system control is two-position (on/off).
+The cooling and ventilation control file can be found in script named fanM.m with [variables](https://github.com/jozef1v/SmartTeam/wiki/List-of-variables#fan). In M-file is an external function. It provides the value of the control output of the controller “fan act” and the current value of the sampling period “countN” as output parameters. It requires a series of input parameters that are used to perform a control output (setting) of temperature reduction and ventilation. The system control is two-position (on/off).
 
-### Constants of "fanM.m" script
-T_avg - average temperature of the greenhouse 
-
-t_max - maximal temperature 
-
-fan_on - fan is on
-
-fan_off - fan is off
-
-fanS - output of property value
 
 ***
 # Temperature
-Vesna greenhouse temperature control file. M-file consists of an external function that provides the value of the control output of the controller 't_act' and the mean value of the temperature 't_val' as output parameters. It requires a series of input parameters that are used to perform a control output (setting) of temperature regulation. The system uses the PID controller and therefore it is important to correctly set the discrete values of the previous control errors 'e_p' and the control outputs 'u_p'.
+Vesna greenhouse temperature control file. M-file consists of [variables](https://github.com/jozef1v/SmartTeam/wiki/List-of-variables#temperature) and a function that provides the value of the control input 'temp_S' and the mean value of the temperature 't_val', as well as current sample control error 'e_pN' and input 'u_pN' as output parameters. It requires a series of input parameters that are used to perform a control input of temperature regulation. System uses the PID type of controller.
 
-### Constants of "heatM.m" script
+### List of used functions
+*   PID_con       - proportional-integral-derivative type of controller.
 
-T_top - temperature at the end
-
-T_bot - temperature in origin
-
-t_h - set-point
-
-t_val - average temperature
-
-w_day - Daytime temperature set-point
-
-w_night - Nighttime temperature set-point
-
-e - control error
-
-temp_S - output of property value
-
-time_down - Day start
-
-time_up - Day end
 
 
 ***
