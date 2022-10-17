@@ -1,5 +1,99 @@
 All type of variables used in each M-file can be find in this section.
 
+***
+# VESNA_CONTROL
+### Variables
+
+_control script_
+
+* count         - iteration cycle number. Used in function/s fanM.m,
+                       anomalies.m.
+* e_p           - initialization of control error. Used in function/s
+                       heatM.m.
+* u_p           - initialization of control input. Used in function/s
+                       heatM.m.
+* t_h           - current time hour. Used in function/s lightM.m,
+                       heatM.m, anomalies.m.
+* time1         - initialization of elapsed time.
+* time2         - ETL elapsed time in script operation mode.
+
+_load_data_
+
+*  time_up       - time to switch off daylight lighting and switch to
+                       night temperature control. Used in function/s
+                       lightM.m, heatM.m, anomalies.m.
+* time_down     - time to switch on daylight lighting and switch to
+                       day temperature control. Used in function/s
+                       lightM.m, heatM.m, anomalies.m.
+* light_on      - turn on the light. Used in function/s lightM.m,
+                       anomalies.m.
+* light_off     - turn off the light. Used in function/s lightM.m,
+                       anomalies.m.
+* light_int     - minimum permitted light intensity. Used in
+                       function/s lightM.m, anomalies.m.
+* t_max         - maximum permitted temperature in the greenhouse
+                       (regulated by a fan). Used in function/s fanM.m,
+                       anomalies.m.
+*  w_day         - daytime temperature setpoint. Timed by 'time_down'
+                       & 'time_up'. Used in function/s heatM.m.
+*  w_night       - night-time temperature setpoint. Timed by 'time_up'
+                       & 'time_down'. Used in function/s heatM.m.
+* fan_on        - turn on the fan. Used in function/s fanM.m,
+                       anomalies.m.
+*  fan_off       - turn off the fan. Used in function/s fanM.m,
+                       anomalies.m.
+* h_max         - maximum permitted humidity in the greenhouse
+                       (regulated by humidifier). Used in function/s
+                       humidM.m, anomalies.m.
+*  h_min         - minimum permitted humidity in the greenhouse
+                       (regulated by humidifier). Used in function/s
+                       humidM.m, anomalies.m.
+*  hum_on        - turn on the humidifier. Used in function/s
+                       humidM.m, anomalies.m.
+*  hum_off       - turn off the humidifier. Used in function/s
+                       humidM.m, anomalies.m.
+*  samp          - sampling period.
+*  door_val      - door opening position. Used in function/s doorM.m,
+                       send_data.m.
+*  light_val     - light intensity. Used in function/s lightM.m,
+                       anomalies.m.
+*  T_top         - temperature at the top of the greenhouse. Used in
+                       function/s heatM.m.
+*   T_bot         - temperature at the bottom of the greenhouse. Used
+                       in function/s heatM.m.
+*  hum_bme       - humidity measured by BME680 sensor. Used in
+                       function/s humidM.m.
+*  hum_dht       - humidity measured by DHT11 sensor. Used in
+                       function/s humidM.m.
+
+_doorM_
+
+*  skip          - skip current control period.
+
+_lightM_
+
+*  light_S       - control input for on/off lighting control. Used in
+                       function/s send_data.m, anomalies.m.
+
+_heatM_
+
+*  temp_S        - control input for PID controller type temperature
+                       control. Used in function/s send_data.m.
+*  t_val         - average value of the temperature in the greenhouse.
+                       Used in function/s fanM.m, anomalies.m.
+
+_humidM_
+
+* hum_S         - control input for on/off humidity control. Used in
+                       function/s send_data.m, anomalies.m.
+*  hum_val       - average value of the humidity in the greenhouse.
+                       Used in function/s anomalies.m.
+
+_fanM_
+
+*  fan_S         - control input for on/off ventilation control. Used
+                       in function/s send_data.m, anomalies.m.
+
 # Door
 Back to [description](https://github.com/jozef1v/SmartTeam/wiki/2-Review-control-code#door) of the script.
 ### Input variables
@@ -50,6 +144,28 @@ Back to [description](https://github.com/jozef1v/SmartTeam/wiki/2-Review-control
 *    w             - current temperature setpoint.
 *    e             - current control error.
 *    u             - current control input.
+
+***
+#PID_con
+### Input variables
+*   e             - current sample control error.
+*   e_p           - previous sample control error.
+*   u_p           - previous sample control input.
+
+###  Output variables
+*   u             - current sample control input.
+*   e_pN          - aktualization of the control error in previous time
+                   sampling.
+*   u_pN          - aktualization of the control input in previous time
+                   sampling.
+
+###  Local variables
+*   Z_r           - proportional component (gain) of the PID controller.
+*   T_i           - integration component (time constant) of the PID
+                   controller.
+*   T_d           - derivative component (transport delay) of the PID
+                   controller.
+*   u_d           - control input difference.
 
 ***
 # Humidity
@@ -163,17 +279,28 @@ Back to [description](https://github.com/jozef1v/SmartTeam/wiki/2.1-Errors#email
 *    props         - set Outlook server properties.
 
 ***
-#D_TYPE
-### Input variables
-*   pid           - identifier of the used device.
-
+# Reconnect
 ### Output variables
-*   PID           - Arduino API Cloud pid identificator for the used
-                   device.
+   options       - settings to connect to the Arduino API Cloud.
 
 ###  Local variables
-*   type_d        - types of the different used devices.
+*   id            - identifier of the error. Specifies the type of e-mail
+                   to send about the corresponding error.
+*   spec          - specifies to send an e-mail and display the error to
+                   the Command Window.
+*   response      - Arduino API Cloud response. It provides all
+                   the information about the connection to the server.
+*   access_token  - access token of the Arduino API Cloud connection.
 
+***
+# D_TYPE
+Back to [description](https://github.com/jozef1v/SmartTeam/wiki/2.2-Arduino-API-Cloud#d_type) of the script.
+### Input variables
+* pid - identifier of the used device.
+### Output variables
+* PID - Arduino API Cloud pid identificator for the used device.
+### Local variables
+* type_d - types of the different used devices.
 
 ***
 # Device
@@ -300,3 +427,19 @@ Back to [description](https://github.com/jozef1v/SmartTeam/wiki/2.2-Arduino-API-
 *    hum_bme       - humidity measured by BME680 sensor.
 
 *    hum_dht       - humidity measured by DHT11 sensor.
+
+***
+# Errors
+###  Input variables
+*   id            - identifier of the error. Specifies the type of e-mail
+                   to send about the corresponding error.
+*   spec          - specifies to send an e-mail and display the error to
+                   the Command Window.
+
+###  Output variables
+*   options       - settings to connect to the Arduino API Cloud.
+
+###  Local variables
+*   eType         - type of the detected error (error specification).
+*   eMessage      - description of the detected error (error message).
+
