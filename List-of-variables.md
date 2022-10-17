@@ -1,5 +1,56 @@
 All type of variables used in each M-file can be find in this section.
 
+# Door
+### Input variables
+*   door_val      - door opening position.
+
+### Output variables
+*   skip          - command to turn off the Vesna regulation (activated by
+                   the presence of an open door).
+# Fan
+###  Input variables
+*    T_avg         - average value of the temperature in the greenhouse.
+*    t_max         - maximum permitted temperature in the greenhouse.
+*    fan_on        - turn on the fan.
+*    fan_off       - turn off the fan.
+*    count         - iteration cycle number.
+
+###  List of output variables
+*    fan_S         - control input for on/off ventilation control.
+*    countN        - actualization of 'count' variable.
+
+***
+# Temperature
+### Input variables
+*    T_top         - temperature at the top of the greenhouse.
+*    T_bot         - temperature at the bottom of the greenhouse.
+*    time_up       - time to switch off daylight lighting and switch to
+                    night temperature control.
+*    time_down     - time to switch on daylight lighting and switch to
+                    day temperature control.
+*    w_day         - daytime temperature setpoint.
+*    w_night       - night-time temperature setpoint.
+*    e_p           - control error in previous time sampling.
+*    u_p           - control input in previous time sampling.
+*    t_h           - current time hour.
+
+### Output variables
+*    temp_S        - control input for PID controller type temperature
+                    control.
+*    t_val         - average value of the temperature in the greenhouse.
+*    e_pN          - aktualization of the control error in previous time
+                    sampling.
+*    u_pN          - aktualization of the control input in previous time
+                    sampling.
+
+###  Local variables
+*    w             - current temperature setpoint.
+*    e             - current control error.
+*    u             - current control input.
+
+***
+# Humidity
+
 # Device
 
 ### Input variables
