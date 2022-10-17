@@ -147,12 +147,8 @@ Back to [description](https://github.com/jozef1v/SmartTeam/wiki/2-Review-control
 *    u             - current control input.
 
 ***
-# Terminator
-### local variables
-*   options       - settings to connect to the Arduino API Cloud.
-
-***
-#PID_con
+# PID_con
+Back to [description](https://github.com/jozef1v/SmartTeam/wiki/2-Review-control-code#pid_con) of the script.
 ### Input variables
 *   e             - current sample control error.
 *   e_p           - previous sample control error.
@@ -204,6 +200,12 @@ Back to [description](https://github.com/jozef1v/SmartTeam/wiki/2-Review-control
 
 ### Output variables
 *   light_S       - control input for on/off lighting control.
+
+***
+# Terminator
+Back to [description](https://github.com/jozef1v/SmartTeam/wiki/2-Review-control-code#terminator) of the script.
+### local variables
+*   options       - settings to connect to the Arduino API Cloud.
 
 # Anomalies
 Back to [description](https://github.com/jozef1v/SmartTeam/wiki/2.1-Errors#anomalies) of the script.
