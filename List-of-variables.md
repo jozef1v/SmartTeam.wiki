@@ -291,6 +291,7 @@ Back to [description](https://github.com/jozef1v/SmartTeam/wiki/2.1-Errors#email
 
 ***
 # Reconnect
+Back to [description](https://github.com/jozef1v/SmartTeam/wiki/2.2-Arduino-API-Cloud#reconnect) of the script.
 ### Output variables
    options       - settings to connect to the Arduino API Cloud.
 
@@ -441,6 +442,7 @@ Back to [description](https://github.com/jozef1v/SmartTeam/wiki/2.2-Arduino-API-
 
 ***
 # Errors
+Back to [description](https://github.com/jozef1v/SmartTeam/wiki/2.2-Errors#errors) of the script.
 ###  Input variables
 *   id            - identifier of the error. Specifies the type of e-mail
                    to send about the corresponding error.
