@@ -1,6 +1,7 @@
 All type of variables used in each M-file can be find in this section.
 
 # Door
+Back to [description](https://github.com/jozef1v/SmartTeam/wiki/2-Review-control-code#door) of the script.
 ### Input variables
 *   door_val      - door opening position.
 
@@ -8,6 +9,7 @@ All type of variables used in each M-file can be find in this section.
 *   skip          - command to turn off the Vesna regulation (activated by
                    the presence of an open door).
 # Fan
+Back to [description](https://github.com/jozef1v/SmartTeam/wiki/2-Review-control-code#fan) of the script.
 ###  Input variables
 *    T_avg         - average value of the temperature in the greenhouse.
 *    t_max         - maximum permitted temperature in the greenhouse.
@@ -21,6 +23,7 @@ All type of variables used in each M-file can be find in this section.
 
 ***
 # Temperature
+Back to [description](https://github.com/jozef1v/SmartTeam/wiki/2-Review-control-code#temperature) of the script.
 ### Input variables
 *    T_top         - temperature at the top of the greenhouse.
 *    T_bot         - temperature at the bottom of the greenhouse.
@@ -50,6 +53,7 @@ All type of variables used in each M-file can be find in this section.
 
 ***
 # Humidity
+Back to [description](https://github.com/jozef1v/SmartTeam/wiki/2-Review-control-code#humidity) of the script.
 ###  Input variables
 *    HUM_bme       - humidity measured by BME680 sensor.
 *    HUM_dht       - humidity measured by DHT11 sensor.
@@ -64,6 +68,7 @@ All type of variables used in each M-file can be find in this section.
 
 ***
 # Light
+Back to [description](https://github.com/jozef1v/SmartTeam/wiki/2-Review-control-code#light) of the script.
 ### Input variables
 *    light_val     - light intensity.
 *    time_up       - time to switch off daylight lighting and switch to
@@ -79,6 +84,7 @@ All type of variables used in each M-file can be find in this section.
 *   light_S       - control input for on/off lighting control.
 
 # Anomalies
+Back to [description](https://github.com/jozef1v/SmartTeam/wiki/2.1-Errors#anomalies) of the script.
 ### Input variables
 *    count         - iteration cycle number.
 *    t_h           - current time hour.
@@ -108,6 +114,7 @@ All type of variables used in each M-file can be find in this section.
 
 ***
 # Anomaly_d
+Back to [description](https://github.com/jozef1v/SmartTeam/wiki/2.1-Errors#anomaly_d) of the script.
 ### Input variables
 *    id            - identifier of the emerged fault (anomaly). Specifies
                    the type of e-mail to send about the corresponding
@@ -115,6 +122,7 @@ All type of variables used in each M-file can be find in this section.
 
 ***
 # Email
+Back to [description](https://github.com/jozef1v/SmartTeam/wiki/2.1-Errors#email) of the script.
 ### Input variables
 *    id            - identifier of the emerged error. Specifies the type of
                    e-mail to send about the corresponding error.
@@ -136,6 +144,9 @@ All type of variables used in each M-file can be find in this section.
 
 ***
 # Email2
+Back to [description](https://github.com/jozef1v/SmartTeam/wiki/2.1-Errors#email2) of the script.
+### Input variables
+* id - identifier of the emerged fault (anomaly). Specifies the type of e-mail to send about the corresponding anomaly.
 ### Local variables
 *    subj          - type of the detected anomaly (e-mail subject).
 
@@ -154,7 +165,7 @@ All type of variables used in each M-file can be find in this section.
 
 
 # Device
-
+Back to [description](https://github.com/jozef1v/SmartTeam/wiki/2.2-Arduino-API-Cloud#device) of the script.
 ### Input variables
 *  id            - identifier of the device type.
 
@@ -168,6 +179,7 @@ All type of variables used in each M-file can be find in this section.
 
 ***
 # SEND_DATA
+Back to [description](https://github.com/jozef1v/SmartTeam/wiki/2.2-Arduino-API-Cloud#send_data) of the script.
 ### Input variables
 *    light_S       - control input for on/off lighting control.
 
@@ -188,6 +200,7 @@ All type of variables used in each M-file can be find in this section.
 
 ***
 # WRITE_DATA
+Back to [description](https://github.com/jozef1v/SmartTeam/wiki/2.2-Arduino-API-Cloud#wite_data) of the script.
 ### Input variables
 *    pid           - identifier of the used device.
 
@@ -206,6 +219,7 @@ All type of variables used in each M-file can be find in this section.
 
 ***
 # READ_DATA
+Back to [description](https://github.com/jozef1v/SmartTeam/wiki/2.2-Arduino-API-Cloud#read_data) of the script.
 ### Input variables
 *    pid           - identifier of the used device.
 
@@ -224,6 +238,7 @@ All type of variables used in each M-file can be find in this section.
 
 ***
 # LOAD_DATA
+Back to [description](https://github.com/jozef1v/SmartTeam/wiki/2.2-Arduino-API-Cloud#load_data) of the script.
 ### Output variables
 *    time_up       - time to switch off daylight lighting and switch to
                     night temperature control.
