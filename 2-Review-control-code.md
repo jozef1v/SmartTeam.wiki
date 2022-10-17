@@ -30,56 +30,22 @@ Vesna greenhouse temperature control file. M-file consists of [variables](https:
 
 ***
 # Humidity
-Humidity control file consists of an external function that provides the mean value of the humidity 'hum_val' and the control output of the humidity controller (pump) 'pump_act' as output parameters. It requires a series of input parameters that are used to perform a control output (settings) of the humidity of the greenhouse interior. The system control is two-position (on/off).
+M-file consists of [variables](https://github.com/jozef1v/SmartTeam/wiki/List-of-variables#humidity) and a function that provides the mean value of the humidity 'hum_val' and the control input 'pump_act' as output parameters. It requires a series of input parameters that are used to perform a control input of humidity control. The system controller is two-position (on/off), based on the minimal & maximal required humidity.
 
-### Constants of "humidM.m" script
-
-HUM_bme - sensor 1
-
-HUM_dht - sensor 2
-
-h_max - maximum permitted humidity in the greenhouse (regulated by humidifier).
-
-h_min - minimum permitted humidity in the greenhouse (regulated by humidifier).
-
-hum_on - pump is on
-
-hum_off - pump is off
-
-hum_S - output of property value
 
 ***
 # Light
-M-file consists of an external function that provides the value of the light intensity 'light_val' and
-the control output of the lighting controller 'light_act' as output parameters. It requires a series of input parameters that are used to
-perform a control output (settings) of the lighting of the greenhouse interior. The system control is two-position (on/off).
+M-file consists of [variables](https://github.com/jozef1v/SmartTeam/wiki/List-of-variables#light) and a function that provides the control input 'light_S' as output parameter. It requires a series of input parameters that are used to perform a control input of the lighting control. The system controller is two-position (on/off), based on the external light intensity as well as daytime/nighttime lighting mode.
 
-### Constants of "LightM.m" script
 
-light_val - light intensity
-
-time_up - Day end
-
-time_down - Day start
-
-light_int - Minimum light intensity
-
-light_on - light is on
-
-light_off - light is off
-
-t_h - Current time
-
-light_S - output of property value
 
 ***
 # Anomalies
-file detects the anomalies that have arisen. M-file consists of a function that does not provide any output parameter. It requires a series of input parameters that are used to detect unexpected errors (anomalies) associated with Vesna control.
+M-file detects the anomalies that have arisen. M-file consists of [variables](https://github.com/jozef1v/SmartTeam/wiki/List-of-variables#anomalies) and a function that does not provide any output parameter. It requires a series of input parameters that are used to detect unexpected errors (anomalies) associated with Vesna control.
 ### List of used functions
-   anomaly_d     - send notification e-mail. It requires specific error
-                   identificator
+*   anomaly_d     - send notification e-mail. It requires specific error
+                   identificator.
 
-other variables are described in previous scripts 
 
 ***
 # Anomaly_d
