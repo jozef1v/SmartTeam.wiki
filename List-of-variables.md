@@ -3,9 +3,9 @@
 ### Input variables
 >  id            - identifier of the device type.
 
-_ List of output variables_
+### List of output variables
 >    ID            - Arduino API Cloud id identificator for the type of
                    the used device.
 
-` List of local variables`
+### List of local variables
 >    device        - different types of used devices.
