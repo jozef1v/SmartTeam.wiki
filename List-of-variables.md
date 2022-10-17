@@ -50,6 +50,108 @@ All type of variables used in each M-file can be find in this section.
 
 ***
 # Humidity
+###  Input variables
+*    HUM_bme       - humidity measured by BME680 sensor.
+*    HUM_dht       - humidity measured by DHT11 sensor.
+*    h_max         - maximum permitted humidity in the greenhouse.
+*    h_min         - minimum permitted humidity in the greenhouse.
+*    hum_on        - turn on the humidifier.
+*    hum_off       - turn off the humidifier.
+
+###  Output variables
+*    hum_val       - average value of the humidity in the greenhouse.
+*    hum_S         - control input for on/off humidity control.
+
+***
+# Light
+### Input variables
+*    light_val     - light intensity.
+*    time_up       - time to switch off daylight lighting and switch to
+                    night temperature control.
+*    time_down     - time to switch on daylight lighting and switch to day
+                    temperature control.
+*    light_int     - minimum permitted light intensity.
+*    light_on      - turn on the light.
+*    light_off     - turn off the light.
+*    t_h           - current time hour.
+
+### Output variables
+*   light_S       - control input for on/off lighting control.
+
+# Anomalies
+### Input variables
+*    count         - iteration cycle number.
+*    t_h           - current time hour.
+*    time_up       - time to switch off daylight lighting and switch to
+                   night temperature control.
+*    time_down     - time to switch on daylight lighting and switch to day
+                    temperature control.
+*    light_on      - turn on the light.
+*    light_off     - turn off the light.
+*    light_int     - minimum permitted light intensity.
+*    t_max         - maximum permitted temperature in the greenhouse
+                    (regulated by a fan).
+*    fan_on        - turn on the fan.
+*    fan_off       - turn off the fan.
+*    h_max         - maximum permitted humidity in the greenhouse
+                    (regulated by humidifier).
+*    h_min         - minimum permitted humidity in the greenhouse
+                    (regulated by humidifier).
+*    hum_on        - turn on the humidifier.
+*    hum_off       - turn off the humidifier.
+*    light_val     - light intensity.
+*    light_S       - control input for on/off lighting control.
+*    t_val         - average value of the temperature in the greenhouse.
+*    hum_S         - control input for on/off humidity control.
+*    hum_val       - average value of the humidity in the greenhouse.
+*    fan_S         - control input for on/off ventilation control.
+
+***
+# Anomaly_d
+### Input variables
+*    id            - identifier of the emerged fault (anomaly). Specifies
+                   the type of e-mail to send about the corresponding
+                   anomaly.
+
+***
+# Email
+### Input variables
+*    id            - identifier of the emerged error. Specifies the type of
+                   e-mail to send about the corresponding error.
+
+### Local variables
+*    subj          - type of the detected error (e-mail subject).
+
+*    msg           - description of the detected error (e-mail message).
+
+*    source        - sender's e-mail address.
+
+*    destination   - recipient's e-mail address.
+
+*    password      - sender's password.
+
+*    setpref       - set preference of Outlook SMTP.
+
+*    props         - set Outlook server properties.
+
+***
+# Email2
+### Local variables
+*    subj          - type of the detected anomaly (e-mail subject).
+
+*    msg           - description of the detected anomaly (e-mail message).
+
+*    source        - sender's e-mail address.
+
+*    destination   - recipient's e-mail address.
+
+*    password      - sender's password.
+
+*    setpref       - set preference of Outlook SMTP.
+
+*    props         - set Outlook server properties.
+
+
 
 # Device
 
