@@ -147,6 +147,11 @@ Back to [description](https://github.com/jozef1v/SmartTeam/wiki/2-Review-control
 *    u             - current control input.
 
 ***
+# Terminator
+### local variables
+*   options       - settings to connect to the Arduino API Cloud.
+
+***
 #PID_con
 ### Input variables
 *   e             - current sample control error.
