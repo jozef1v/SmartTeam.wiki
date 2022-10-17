@@ -1,6 +1,34 @@
 All MATLAB scripts are revived to be transparent and more efficient. Controllers and actuators are made as external functions in separate files. Variables used in the M-files are in a separate section named [List of variables](https://github.com/jozef1v/SmartTeam/wiki/List-of-variables). 
 
 ***
+# VESNA_CONTROL
+
+> !!! When interrupting the control script, it is necessary to call
+>      the function terminator.m. Turns off actuators in Vesna. This
+>      prevention of damage to the greenhouse must be done manually. !!!
+
+Vesna intelligent greenhouse control script. M-file provides comprehensive management of several measured [variables](https://github.com/jozef1v/SmartTeam/wiki/List-of-variables#vesna_control) of the system, including diagnostics of problems, detection of emerging anomalies, or providing support to the user.
+
+ Variables control in the code is decentralized. Each controlled variable (temperature, humidity, lighting), including door position detection and greenhouse ventilation, is based on external functions, creating individual control sections of Vesna. They download (measured) data from the Arduino API Cloud, where the values of control output are subsequently sent. In the event of a malfunction, the user is informed by e-mail, while programm tries to solve the emerged problem.
+### List of used functions
+*   load_data         - load data from Arduino API Cloud - control inputs,
+                       control outputs, setpoints, limits...
+*   doorM             - detect the opening of the door - sends a command
+                       to turn off Vesna.
+*   lightM            - check whether sufficient lighting of the greenhouse
+                       is ensured depending on the day/night mode.
+*   heatM             - temperature control in the greenhouse using a PID
+                       controller.
+*   humidM            - humidity control in the greenhouse using an on/off
+                       controller.
+*   fanM              - temperature & ventilation control in the greenhouse
+                       using an on/off controller.
+*   send_data         - send data to Arduino API Cloud - control inputs,
+                       door position.
+*   anomalies         - detect the emergence of an unexpected situation -
+                       anomaly & inform the user.
+
+***
 # Door
 
 Vesna greenhouse door position detection file includes [variables](https://github.com/jozef1v/SmartTeam/wiki/List-of-variables#door). DoorM file consists of a function that provides the command 'skip' to turn off the control in the greenhouse as an output parameter. It requires an input parameter 'door_val' which numerically indicates the position of the door. If the door is ajar, in such case the control is switched to stand-by mode - temperature, humidity and ventilation control are switched off, light stays on.
@@ -14,7 +42,6 @@ Vesna greenhouse door position detection file includes [variables](https://githu
 
 
 ***
-
 # Fan
 The cooling and ventilation control file can be found in script named fanM.m with [variables](https://github.com/jozef1v/SmartTeam/wiki/List-of-variables#fan). In M-file is an external function. It provides the value of the control output of the controller “fan act” and the current value of the sampling period “countN” as output parameters. It requires a series of input parameters that are used to perform a control output (setting) of temperature reduction and ventilation. The system control is two-position (on/off).
 
@@ -26,6 +53,9 @@ Vesna greenhouse temperature control file. M-file consists of [variables](https:
 ### List of used functions
 *   PID_con       - proportional-integral-derivative type of controller.
 
+***
+#PID_con
+ PID temperature controller of the Vesna greenhouse. M-file consists of [variables](https://github.com/jozef1v/SmartTeam/wiki/List-of-variables#pid_con) and a function that provides a new value of control input 'u', as well as previous values of control error 'e_pN' and input 'u_pN' as output parameters. It requires input parameter the current 'e' and the previous 'e_p' control error, as well as the previous value of the control output 'u_p'.
 
 
 ***
@@ -37,94 +67,4 @@ M-file consists of [variables](https://github.com/jozef1v/SmartTeam/wiki/List-of
 # Light
 M-file consists of [variables](https://github.com/jozef1v/SmartTeam/wiki/List-of-variables#light) and a function that provides the control input 'light_S' as output parameter. It requires a series of input parameters that are used to perform a control input of the lighting control. The system controller is two-position (on/off), based on the external light intensity as well as daytime/nighttime lighting mode.
 
-
-
-***
-# Anomalies
-M-file detects the anomalies that have arisen. M-file consists of [variables](https://github.com/jozef1v/SmartTeam/wiki/List-of-variables#anomalies) and a function that does not provide any output parameter. It requires a series of input parameters that are used to detect unexpected errors (anomalies) associated with Vesna control.
-### List of used functions
-*   anomaly_d     - send notification e-mail. It requires specific error
-                   identificator.
-
-
-***
-# Anomaly_d
-File for sending notification e-mails when data faults (anomalies) are detected. M-file consists of a function that does not provide any output parameter. It requires an 'id' input parameter that is used to detect unexpected faults (anomalies) associated with Vesna control.
-
-### List of used functions
-
-   email2        - send notification e-mail about detected control
-                   anomaly. It requires email 'id' parameter.
-
-### List of input variables
-
-   id            - identifier of the emerged fault (anomaly). Specifies
-                  the type of e-mail to send about the corresponding
-                   anomaly.
-
-***
-# Email
-
-File for sending error e-mail messages. M-file consists of a function that does not provide an output parameter. It requires an 'id' input parameter that is used to detect errors associated with Vesna control.
-
-### List of used functions
-  errors        - check the type of error that occurred. If an error
-                   occurs, it tries to resolve it and informs the user. It
-                   requires error 'id' and 'spec' parameters.
-
-   sendolmail    - specifies the structure of sending an e-mail. It
-                   requires parameters 'to' (recipient's e-mail address),
-                   'subject' (e-mail subject), 'body' (e-mail message).
-
-### List of input variables
-   id            - identifier of the emerged error. Specifies the type of
-                   e-mail to send about the corresponding error.
-
-### List of local variables
-   subj          - type of the detected error (e-mail subject).
-
-   msg           - description of the detected error (e-mail message).
-
-   source        - sender's e-mail address.
-
-   destination   - recipient's e-mail address.
-
-   password      - sender's password.
-
-   setpref       - set preference of Outlook SMTP.
-
-   props         - set Outlook server properties.
-
-***
-# Email2
-
-File for sending anomaly e-mail messages. M-file consists of a function that does not provide an output parameter. It requires an 'id' input parameter that is used to detect unexpected faults (anomalies) associated with Vesna control.
-
-### List of used functions
-   errors        - check the type of error that occurred. If an error
-                   occurs, it tries to resolve it and informs the user. It
-                   requires error 'id' and 'spec' parameters.
-
-   sendolmail    - specifies the structure of sending an e-mail. It
-                   requires parameters 'to' (recipient's e-mail address),
-                   'subject' (e-mail subject), 'body' (e-mail message).
-
-### List of input variables
-   id            - identifier of the emerged fault (anomaly). Specifies
-                   the type of e-mail to send about the corresponding
-                   anomaly.
-
-### List of local variables
-   subj          - type of the detected anomaly (e-mail subject).
-
-   msg           - description of the detected anomaly (e-mail message).
-
-   source        - sender's e-mail address.
-
-   destination   - recipient's e-mail address.
-
-   password      - sender's password.
-
-   setpref       - set preference of Outlook SMTP.
-
-   props         - set Outlook server properties.
+ 
