@@ -162,8 +162,20 @@ Back to [description](https://github.com/jozef1v/SmartTeam/wiki/2.1-Errors#email
 
 *    props         - set Outlook server properties.
 
+***
+#D_TYPE
+### Input variables
+*   pid           - identifier of the used device.
+
+### Output variables
+*   PID           - Arduino API Cloud pid identificator for the used
+                   device.
+
+###  Local variables
+*   type_d        - types of the different used devices.
 
 
+***
 # Device
 Back to [description](https://github.com/jozef1v/SmartTeam/wiki/2.2-Arduino-API-Cloud#device) of the script.
 ### Input variables
