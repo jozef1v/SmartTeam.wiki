@@ -95,6 +95,7 @@ _fanM_
 *  fan_S         - control input for on/off ventilation control. Used
                        in function/s send_data.m, anomalies.m.
 
+***
 # Door
 Back to [description](https://github.com/jozef1v/SmartTeam/wiki/2-Review-control-code#door) of the script.
 ### Input variables
@@ -103,6 +104,7 @@ Back to [description](https://github.com/jozef1v/SmartTeam/wiki/2-Review-control
 ### Output variables
 *   skip          - command to turn off the Vesna regulation (activated by
                    the presence of an open door).
+***
 # Fan
 Back to [description](https://github.com/jozef1v/SmartTeam/wiki/2-Review-control-code#fan) of the script.
 ###  Input variables
@@ -207,6 +209,7 @@ Back to [description](https://github.com/jozef1v/SmartTeam/wiki/2-Review-control
 ### local variables
 *   options       - settings to connect to the Arduino API Cloud.
 
+***
 # Anomalies
 Back to [description](https://github.com/jozef1v/SmartTeam/wiki/2.1-Errors#anomalies) of the script.
 ### Input variables
