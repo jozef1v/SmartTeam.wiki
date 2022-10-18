@@ -65,7 +65,7 @@ Vesna greenhouse temperature control file. M-file consists of [variables](https:
 *   PID_con       - proportional-integral-derivative type of controller.
 
 
-#PID_con
+# PID_con
  PID temperature controller of the Vesna greenhouse. M-file consists of [variables](https://github.com/jozef1v/SmartTeam/wiki/List-of-variables#pid_con) and a function that provides a new value of control input 'u', as well as previous values of control error 'e_pN' and input 'u_pN' as output parameters. It requires input parameter the current 'e' and the previous 'e_p' control error, as well as the previous value of the control output 'u_p'.
 
 
